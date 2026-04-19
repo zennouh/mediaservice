@@ -1,0 +1,38 @@
+services:
+  media:
+    build:
+      context: .
+      dockerfile: docker/dockerfile
+    container_name: media_container
+    ports:
+      - "8010:8010"
+    environment:
+      - PORT=8010
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    external: true
+
+
+# services:
+#   media:
+#     build:
+#       context: .
+#       dockerfile: docker/dockerfile
+#     container_name: media_container 
+#     ports:
+#       - "8010:8010"
+#     volumes:
+#       - .:/app
+#     networks:
+#       - app_network
+
+# networks:
+
+#   app_network:
+#     external: true    
